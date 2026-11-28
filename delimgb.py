@@ -151,11 +151,6 @@ def gb(x: float) -> str:
     return f"{x:.1f}".replace(".", ",").removesuffix(",0") + " GB"
 
 
-def in_month_rollover(t: datetime) -> bool:
-    """Telekom 1. v mesecu ob polnoči ponastavi količine; takrat podatki niso zanesljivi."""
-    return t.day == 1 and t.hour == 0 and t.minute < 20
-
-
 def load_state() -> dict:
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
     state.setdefault("numbers", {})
@@ -453,10 +448,6 @@ def handle_low(page, st: dict, s: Settings, number: str, received: Amount, pool_
 
 def cmd_check(args) -> int:
     s = load_settings(args)
-    if in_month_rollover(now()):
-        print("Preskočeno: mesečna ponastavitev (1., 00.00–00.20)")
-        return 0
-
     state = load_state()
     warn_session(state, s)
     try:

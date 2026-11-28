@@ -93,10 +93,6 @@ Skripta se nikoli ne prijavi sama. Uporablja sejo, ki jo shrani `login`:
 
 Hkrati teče le en zagon. Ostali čakajo na `delimgb.lock`, zato cron in ročni `share` ne prepišeta `session.json` ali `state.json`. Sistem zaklep sprosti tudi, če se zagon sesuje.
 
-### Prvi dan v mesecu
-
-Prejeti GB potečejo ob koncu meseca. Prvi dan v mesecu se zaloga darovalca ponastavi na 500 GB, prejemnik pa okoli 00.05 samodejno znova prejme 50 GB. Zagoni med 00.00 in 00.20 (po ljubljanskem času) se zato preskočijo.
-
 ## Tehnične podrobnosti
 
 ### Branje stanja
