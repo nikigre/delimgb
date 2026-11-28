@@ -66,6 +66,7 @@ V `.env` so nastavitve za celotno orodje. Številko, ki jo preverite, in količi
 | `DONOR` | – | `--from` | številka, ki podarja GB |
 | `THRESHOLD_GB` | 5 | `--below` | prag za obvestilo ali podarjanje |
 | `SHARE_MAX_GB_MONTH` | 100 | `--cap` | največ podarjenih GB na številko na mesec |
+| `NOTIFY_TOPUP` | 1 | – | obvestilo ob samodejnem podarjanju (1 = da, 0 = ne) |
 | `FAIL_ALERT_AFTER` | 3 | – | obvestilo po toliko napakah zapored |
 | `ALERT_REPEAT_HOURS` | 6 | – | ponovitev obvestila, dokler napaka traja |
 | `SESSION_WARN_DAYS` | 2 | – | opozorilo toliko dni pred iztekom prijave |
@@ -75,7 +76,7 @@ V `.env` so nastavitve za celotno orodje. Številko, ki jo preverite, in količi
 ### Obvestila in podarjanje
 
 - Brez zastavice `--topup` ukaz `check` nikoli ne podarja. Pod pragom pošlje eno sporočilo, naslednje šele, ko stanje enkrat preseže prag in znova pade.
-- Z `--topup 10` namesto tega podari 10 GB. Dovoljene količine so 5, 10, 20 in 50 GB.
+- Z `--topup 10` namesto tega podari 10 GB in pošlje obvestilo (izklop z `NOTIFY_TOPUP=0`). Dovoljene količine so 5, 10, 20 in 50 GB.
 - Posamezna številka dobi največ `--cap` GB na mesec. Ko je meja dosežena, pride eno sporočilo, do konca meseca pa ni več podarjanja.
 - Naslednji zagon preveri, ali so podarjeni GB res prispeli. Če niso, se to šteje za napako.
 - Tudi `share` se šteje v mesečno mejo. Za prekoračitev dodajte `--force`.

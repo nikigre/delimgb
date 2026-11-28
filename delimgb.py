@@ -55,6 +55,7 @@ class Settings:
     fail_alert_after: int
     alert_repeat_hours: float
     session_warn_days: float
+    notify_topup: bool
 
 
 # ---------- branje strani ----------
@@ -113,6 +114,7 @@ def load_settings(args) -> Settings:
         fail_alert_after=int(env.get("FAIL_ALERT_AFTER", "3")),
         alert_repeat_hours=float(env.get("ALERT_REPEAT_HOURS", "6")),
         session_warn_days=float(env.get("SESSION_WARN_DAYS", "2")),
+        notify_topup=env.get("NOTIFY_TOPUP", "1").strip().lower() not in ("0", "false", "no", "ne"),
     )
     if getattr(args, "below", None) is not None:
         s.below = args.below
@@ -441,8 +443,12 @@ def handle_low(page, st: dict, s: Settings, number: str, received: Amount, pool_
 
     share(page, s.donor, number, topup)
     record_share(st, topup, received.gb)
-    notify(f"Podarjenih {gb(topup)} številki {number} (prej {gb(received.gb)}). "
-           f"Ta mesec skupaj {gb(st['shared']['gb'])} od {gb(s.cap)}.")
+    message = (f"Podarjenih {gb(topup)} številki {number} (prej {gb(received.gb)}). "
+               f"Ta mesec skupaj {gb(st['shared']['gb'])} od {gb(s.cap)}.")
+    if s.notify_topup:
+        notify(message)
+    else:
+        print(message)
     return topup
 
 
